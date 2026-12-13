@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import dns from "node:dns";
 import mongoose from "mongoose";
 import { User } from "../src/models/User";
 import { Company } from "../src/models/Company";
@@ -10,6 +11,14 @@ import { Application } from "../src/models/Application";
 import { AiSettings } from "../src/models/AiSettings";
 
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/autorecruit";
+
+if (MONGODB_URI.startsWith("mongodb+srv://")) {
+  try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+  } catch {
+    // Ignore if environment disallows overriding DNS servers
+  }
+}
 
 async function main() {
   console.log("Connecting to MongoDB:", MONGODB_URI);

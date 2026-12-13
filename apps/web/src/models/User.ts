@@ -4,7 +4,8 @@ const UserSchema = new Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true, lowercase: true },
-    passwordHash: { type: String, required: true },
+    passwordHash: { type: String, required: false },
+    authProvider: { type: String, enum: ["credentials", "google"], default: "credentials" },
     role: {
       type: String,
       enum: ["CANDIDATE", "HR", "COMPANY_ADMIN", "PLATFORM_ADMIN"],
